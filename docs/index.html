@@ -1,0 +1,17 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Fieldwork · AI debugging lab</title><link rel=stylesheet href=style.css>
+<header><a href="portfolio.html">◆ HARSH / LABS</a><span id=count></span></header>
+<main><small>INTERVIEW PRACTICE &nbsp; / &nbsp; JAVASCRIPT</small><h1>Fieldwork<span>.</span></h1>
+<p>Diagnose a broken AI pipeline. Fix the code, run the checks, then explain your decision.</p>
+<nav id=tabs></nav>
+<div class=grid><section><small id=topic></small><h2 id=title></h2><p id=spec></p>
+<details><summary>Get a hint</summary><p id=hint></p></details>
+<h3>Interview follow-up</h3><p id=follow></p>
+<textarea id=notes aria-label="Interview notes" placeholder="Explain your reasoning…"></textarea>
+</section><section><div class=bar><small>PATCH.JS</small><button id=reset>Undo edits</button></div>
+<textarea id=editor aria-label="JavaScript solution" spellcheck=false></textarea>
+<div class=bar><button id=run>Run checks ↗</button><span id=status role=status></span></div>
+<div id=results></div></section></div>
+<footer>Drafts stay in this browser. Run only code you understand. Checks run in a temporary worker with a two-second limit. <button id=download>Export practice log ↓</button></footer></main>
+<script src=tasks.js></script><script src=runner.js></script><script src=app.js></script></html>
