@@ -1,7 +1,16 @@
 const el=id=>document.getElementById(id)
 const key='fieldwork-v1'
 let log={},id=0,job,timer
-try{log=JSON.parse(localStorage.getItem(key))||{}}catch{}
+try{
+  const saved=JSON.parse(localStorage.getItem(key))
+  tasks.forEach((_,i)=>{
+    const entry=saved?.[i]
+    if(typeof entry?.src==='string' && typeof entry.notes==='string'){
+      log[i]={src:entry.src,notes:entry.notes,passed:entry.passed===true,
+        attempts:Number.isSafeInteger(entry.attempts)?entry.attempts:0}
+    }
+  })
+}catch{}
 function stop(){
   clearTimeout(timer)
   if(job)job.terminate()
@@ -43,6 +52,10 @@ el('run').onclick=()=>{
   el('results').replaceChildren()
   log[id].attempts++
   save()
+  if(log[id].src.length>50000){
+    el('status').textContent='Limit your solution to 50,000 characters.'
+    return
+  }
   const code=log[id].src+'\n;postMessage(('+grade.toString()+')(solve,'+JSON.stringify(tasks[id][4])+'))'
   const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
   try{job=new Worker(url)}catch(e){el('status').textContent=e.message;return}finally{URL.revokeObjectURL(url)}
@@ -53,7 +66,8 @@ el('run').onclick=()=>{
   job.onmessage=e=>{
     stop()
     const rows=e.data
-    if(!Array.isArray(rows)||rows.length!==tasks[id][4].length){el('status').textContent='Unexpected result';return}
+    if(!Array.isArray(rows)||rows.length!==tasks[id][4].length||rows.some(r=>
+      typeof r?.ok!=='boolean'||!['before','want','got'].every(k=>typeof r[k]==='string'))){el('status').textContent='Unexpected result';return}
     const passed=rows.filter(r=>r.ok).length
     log[id].passed=passed===rows.length
     save()
