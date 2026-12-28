@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:auto;width:min(1120px,90%);color:#142932;background:#fafaf6;font:17px/1.6 system-ui,sans-serif}
+header,nav,.links,.row,label{display:flex;align-items:center;justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #ccd5d1}
+a{color:#006655;font-weight:650;text-underline-offset:5px;font-size:15px}
+a:hover{text-decoration-thickness:2px}
+nav,.links{gap:24px}nav a,.mark,.button{text-decoration:none}
+.mark{font:bold 30px Georgia;color:inherit}
+span,small{color:#007664}
+.button{background:#112e36;color:white;padding:10px 17px;border-radius:7px}
+.hero,.project{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding:74px 0}
+small,code,.row,label{font:13px/1.6 ui-monospace,monospace}
+small{text-transform:uppercase;font-weight:700;letter-spacing:.09em}
+h1{font:normal clamp(65px,7.2vw,99px)/.95 Georgia,serif;letter-spacing:-.065em;margin:24px 0}
+h2{font-size:clamp(22px,2.2vw,29px);line-height:1.23;letter-spacing:-.035em;margin:32px 0 10px}
+p{color:#465b62;max-width:69ch;margin:12px 0 20px}
+.links{justify-content:flex-start;flex-wrap:wrap}
+.experiment{background:#112e36;color:white;padding:clamp(22px,3.4vw,44px);border-radius:18px}
+.experiment small,.experiment a,output{color:#83eac7}
+.experiment p{color:#c7d9db;font-size:15px}
+.experiment h2{margin-top:18px}
+.bar{height:26px;margin:7px 0 21px;background:repeating-linear-gradient(90deg,transparent 0 calc(100% / 30 - 3px),#112e36 calc(100% / 30 - 3px) calc(100% / 30)),linear-gradient(90deg,#aed2f7 73.333%,#35525a 73.333%)}
+.large{background-image:repeating-linear-gradient(90deg,transparent 0 calc(100% / 30 - 3px),#112e36 calc(100% / 30 - 3px) calc(100% / 30)),linear-gradient(90deg,#83eac7 96.666%,#35525a 96.666%)}
+input{width:100%;margin:10px 0 0;accent-color:#83eac7;cursor:pointer}
+#decision{min-height:3.2em;color:white}
+section,footer{border-top:1px solid #bdcbc8;padding:44px 0}
+.project{grid-template-columns:33% 1fr;align-items:start;padding:34px 0}
+.project+.project{border-top:1px solid #dce3df}
+.project h2,.project p{margin-top:0}
+a+a{margin-left:16px}nav a+a,.links a+a{margin:0}
+footer p{font-size:13px}
+@media(max-width:850px){.hero,.project{grid-template-columns:1fr;gap:22px;padding:32px 0}.hero{gap:40px}nav{gap:14px}nav a{font-size:13px}.button{padding:8px}.row{font-size:11px}section a,footer a{display:inline-block;margin:6px 12px 6px 0}body{font-size:16px}}
+@media(max-width:380px){nav a:first-child{display:none}.row{flex-wrap:wrap;gap:5px}}

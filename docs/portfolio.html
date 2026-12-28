@@ -1,12 +1,38 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Harshpreet Singh · Applied AI & backend</title><link rel=stylesheet href=style.css>
-<header>HARSH / ENGINEERING <a href="https://github.com/harshpreeetsingh">GITHUB ↗</a></header>
-<main><small>OPEN TO INTERNSHIPS · BACKEND & APPLIED AI</small>
-<h1>Harshpreet Singh<span>.</span></h1>
-<p>I’m a student interested in how software fails, from a prompt that silently loses correct answers to a spreadsheet that picks the wrong column.</p>
-<section><small>01 / INTERACTIVE LAB</small><h2>Can you catch a regression hidden by a better average?</h2>
-<p>Fieldwork gives you six small JavaScript bugs to fix. Check your patch against real inputs and explain the engineering trade-off. Everything runs in your browser.</p><a href="./">Try the lab →</a></section>
-<p>Use public samples in the hosted AI demos. Cloudflare processes your inputs.</p><div class=grid>
-<section><small>02 / EVALUATION</small><h2>ReplayGate</h2><p>Two Qwen prompts scored 22/30 each on a three-class BANKING77 sample. The release stayed on hold. I compare predictions row by row so lost cases remain visible.</p><p>The live demo compares label descriptions with BGE Small on Cloudflare. Run the generative version locally with Ollama.</p><a href="https://replaygate-ai.kindly-snowboard.workers.dev/">Live demo ↗</a> · <a href="https://github.com/harshpreeetsingh/ReplayGate">Code & results</a></section>
-<section><small>03 / DATA TOOLS</small><h2>MetricDesk</h2><p>Ask for total revenue by town and inspect which CSV columns the model selected. BGE Small maps “town” to “city” on the server. The Python version constrains a Qwen plan before running SQLite.</p><p>Ten aggregate checks passed on 342 Palmer Penguins rows with recorded mass. Those checks cover the full pipeline, including deterministic rules.</p><a href="https://metricdesk-ai.kindly-snowboard.workers.dev/">Live demo ↗</a> · <a href="https://github.com/harshpreeetsingh/MetricDesk">Code & checks</a></section></div>
-<br><section><small>04 / PUBLIC TRANSIT</small><h2>PRTC Alert</h2><p>Check Punjab bus disruption reports before you leave. Open the source to verify a headline or enable alerts for new reports across Punjab.</p><p>GitHub Actions checks the news twice an hour. A Cloudflare Worker sends Web Push notifications to subscribers.</p><a href="https://prtc-alerts.kindly-snowboard.workers.dev/">Live demo ↗</a> · <a href="https://github.com/harshpreeetsingh/PRTC-Alert">Code &amp; setup</a></section>
-<footer>Built with AI assistance. Benchmarks are small, reproducible samples. <a href="https://github.com/harshpreeetsingh/Fieldwork">Fieldwork source ↗</a></footer></main></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Harshpreet Singh — Backend &amp; Applied AI</title>
+<meta name="description" content="Software engineering portfolio of Harshpreet Singh, Thapar CSE 2026. Explore model evaluation, cross-platform software and merged open-source contributions.">
+<link rel="stylesheet" href="portfolio.css"><script src="portfolio.js" defer></script></head>
+<body><header><a class="mark" href="#top" aria-label="Harshpreet Singh">HS<span>.</span></a><nav><a href="#work">Projects</a><a href="#oss">Open source</a><a class="button" href="Harshpreet-Singh-Resume.pdf">Résumé ↓</a></nav></header>
+<main id="top">
+<div class="hero"><div><small>Punjab, India &nbsp; / &nbsp; CSE 2026</small>
+<h1>Harshpreet<br>Singh<span>.</span></h1>
+<h2>Backend &amp; applied AI engineer</h2>
+<p>I build tools that help engineers decide when to ship. My work ranges from testing language models to delivering desktop apps across operating systems.</p>
+<div class="links"><a href="mailto:harshs7879@gmail.com">Email me ↗</a><a href="https://github.com/harshpreeetsingh">GitHub ↗</a><a href="https://www.linkedin.com/in/harshpreeetsingh">LinkedIn ↗</a></div></div>
+<article class="experiment"><small>ReplayGate &nbsp; / &nbsp; Interactive benchmark</small>
+<h2>What do seven more correct answers cost?</h2>
+<p>30 banking queries, three intents, one prompt. Each block is one correct answer, grouped by count.</p>
+<div class="row">Qwen 2.5 · 0.5B <b>22/30 · 90 ms</b></div><div class="bar"></div>
+<div class="row">Qwen 2.5 Coder · 7B <b>29/30 · 574 ms</b></div><div class="bar large"></div>
+<label for="budget">p95 latency budget <output id="ms" for="budget">300 ms</output></label>
+<input id="budget" type="range" min="50" max="800" value="300" step="1">
+<p id="decision" aria-live="polite">Only the smaller model fits 300 ms. It missed eight queries.</p>
+<a href="https://github.com/harshpreeetsingh/ReplayGate/blob/main/comparison.json">Inspect the local run ↗</a>
+</article></div>
+<section id="work"><small>01 / Selected projects</small>
+<div class="project"><div><h2>ReplayGate</h2><code>Python · FastAPI · Ollama</code></div><div><p>A higher score can hide a broken case. I compare model predictions one query at a time and hold a release if the candidate loses a previously correct answer. The chart above explores latency only. The actual gate also checks accuracy and regressions.</p><a href="https://github.com/harshpreeetsingh/ReplayGate">Source &amp; evaluation ↗</a></div></div>
+<div class="project"><div><h2>GitStore</h2><code>TypeScript · React · Supabase</code></div><div><p>Finding the right installer on GitHub can take longer than finding the app. GitStore routes supported desktop installs through WinGet, Homebrew or Flatpak. The web catalog separates installer downloads from stars and offers GitHub and Google sign-in.</p><a href="https://harshpreeetsingh.github.io/Git-Store/app/">Browse apps ↗</a> <a href="https://github.com/harshpreeetsingh/Git-Store/releases">Releases ↗</a></div></div>
+<div class="project"><div><h2>MetricDesk</h2><code>Python · SQLite · Qwen</code></div><div><p>Ask for revenue by town when the column is named city. The local pipeline validates a structured query plan before running SQLite. All ten aggregate checks passed on 342 penguins with recorded mass. The checks cover the model and deterministic rules together.</p><a href="https://github.com/harshpreeetsingh/MetricDesk/blob/main/benchmark.py">Read the benchmark ↗</a></div></div>
+<div class="project"><div><h2>Fieldwork</h2><code>JavaScript · Web Workers</code></div><div><p>Six debugging exercises cover problems like label leakage and retry budgets. Edit a function, test it in a short-lived browser worker and explain your fix.</p><a href="./">Try an exercise →</a></div></div>
+</section>
+<section id="oss"><small>02 / Merged open-source work</small>
+<h2>Flask-Babel</h2><p>Applying a width specifier to a lazy translation raised a TypeError. I deferred formatting until the translation resolved and tested the same object in German and English request contexts.</p>
+<a href="https://github.com/python-babel/flask-babel/pull/254">Merged pull request #254 ↗</a>
+<h2>Verity</h2><p>I preserved pasted text when input exceeded the limit and added a specific error for blank questions. A regression test checks that invalid questions never reach generation.</p>
+<a href="https://github.com/Wareeday/Verity-LLM-Verification/pull/24">Input validation #24 ↗</a> <a href="https://github.com/Wareeday/Verity-LLM-Verification/pull/25">API check #25 ↗</a></section>
+<section><small>03 / Education</small><h2>Thapar Institute of Engineering and Technology</h2><p>B.E. in Computer Science and Engineering · 2026</p></section>
+<footer><h2>Open to software engineering roles</h2><a href="mailto:harshs7879@gmail.com">harshs7879@gmail.com ↗</a> <a href="Harshpreet-Singh-Resume.pdf" download>Download résumé ↓</a><p>Built with AI assistance. Benchmark results describe specific sample runs.</p></footer>
+</main></body></html>
